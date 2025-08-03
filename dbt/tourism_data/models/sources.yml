@@ -1,0 +1,99 @@
+version: 2
+
+sources:
+  - name: raw_tourism
+    description: Raw tourism recommendation system data
+    schema: tourism_data
+    tables:
+      - name: packages
+        description: Tourism packages with multiple destinations
+        columns:
+          - name: Package
+            description: Unique package identifier (1-100)
+            tests:
+              - unique
+              - not_null
+          - name: City
+            description: Main city for the package (5 cities)
+          - name: Place_Tourism1
+            description: First tourism place in package
+          - name: Place_Tourism2
+            description: Second tourism place in package
+          - name: Place_Tourism3
+            description: Third tourism place in package
+          - name: Place_Tourism4
+            description: Fourth tourism place in package
+          - name: Place_Tourism5
+            description: Fifth tourism place in package
+
+      - name: ratings
+        description: User ratings for tourism places
+        columns:
+          - name: User_Id
+            description: User identifier (1-300)
+            tests:
+              - not_null
+          - name: Place_Id
+            description: Tourism place identifier (1-437)
+            tests:
+              - not_null
+          - name: Place_Ratings
+            description: Rating given by user (1-5)
+            tests:
+              - not_null
+              - accepted_values:
+                  values: [1, 2, 3, 4, 5]
+
+      - name: tourism
+        description: Master data for tourism places
+        columns:
+          - name: Place_Id
+            description: Unique place identifier (1-437)
+            tests:
+              - unique
+              - not_null
+          - name: Place_Name
+            description: Name of the tourism place
+            tests:
+              - not_null
+          - name: Description
+            description: Detailed description of the place
+          - name: Category
+            description: Category of tourism place
+            tests:
+              - accepted_values:
+                  values: ['Bahari', 'Budaya', 'Cagar Alam', 'Pusat Perbelanjaan', 'Taman Hiburan', 'Tempat Ibadah']
+          - name: City
+            description: City where the place is located
+            tests:
+              - accepted_values:
+                  values: ['Bandung', 'Jakarta', 'Semarang', 'Surabaya', 'Yogyakarta']
+          - name: Price
+            description: Entry price (0-900000)
+          - name: Rating
+            description: Average rating (3.4-5.0)
+          - name: Time_Minutes
+            description: Recommended visit duration in minutes
+          - name: Latitude
+            description: Geographic latitude
+          - name: Longitude
+            description: Geographic longitude
+
+      - name: users
+        description: User demographic information
+        columns:
+          - name: User_Id
+            description: Unique user identifier (1-300)
+            tests:
+              - unique
+              - not_null
+          - name: Location
+            description: User's specific location
+          - name: Age
+            description: User's age (18-40)
+            tests:
+              - not_null
+          - name: Region
+            description: User's region
+          - name: City_User
+            description: User's city
