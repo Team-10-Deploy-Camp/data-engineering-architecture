@@ -174,3 +174,8 @@ celerybeat-schedule
 .mypy_cache/
 .dmypy.json
 dmypy.json
+
+CLAUDE.md
+GEMINI.md
+
+metabase-ingress.yaml

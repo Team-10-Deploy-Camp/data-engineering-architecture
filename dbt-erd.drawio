@@ -1,0 +1,181 @@
+<mxfile host="app.diagrams.net" modified="2025-08-16T00:00:00.000Z" agent="Claude" version="24.7.8" etag="dbt-erd" type="device">
+  <diagram id="dbt-tourism-erd" name="dbt Tourism Data ERD">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="dbt Tourism Data ERD - Medallion Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="20" width="500" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Bronze Layer Header -->
+        <mxCell id="l1-header" value="L1 - BRONZE LAYER (Raw Data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cd853f;strokeColor=#8B4513;color=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="1300" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Raw Users Table -->
+        <mxCell id="raw_users" value="&lt;b&gt;raw_users&lt;/b&gt;&lt;hr&gt;User_Id (PK)&lt;br&gt;Location&lt;br&gt;Age&lt;br&gt;Region&lt;br&gt;City_User&lt;br&gt;loaded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#cd853f;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="140" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Raw Tourism Places Table -->
+        <mxCell id="raw_tourism_places" value="&lt;b&gt;raw_tourism_places&lt;/b&gt;&lt;hr&gt;Place_Id (PK)&lt;br&gt;Place_Name&lt;br&gt;Description&lt;br&gt;Category&lt;br&gt;City&lt;br&gt;Price&lt;br&gt;Rating&lt;br&gt;Time_Minutes&lt;br&gt;Latitude&lt;br&gt;Longitude&lt;br&gt;loaded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#cd853f;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="160" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Raw User Ratings Table -->
+        <mxCell id="raw_user_ratings" value="&lt;b&gt;raw_user_ratings&lt;/b&gt;&lt;hr&gt;User_Id (FK)&lt;br&gt;Place_Id (FK)&lt;br&gt;Place_Ratings&lt;br&gt;loaded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#cd853f;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="460" y="120" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Raw Packages Table -->
+        <mxCell id="raw_packages" value="&lt;b&gt;raw_packages&lt;/b&gt;&lt;hr&gt;Package&lt;br&gt;City&lt;br&gt;Place_Tourism1&lt;br&gt;Place_Tourism2&lt;br&gt;Place_Tourism3&lt;br&gt;Place_Tourism4&lt;br&gt;Place_Tourism5&lt;br&gt;loaded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#cd853f;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="650" y="120" width="150" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 Silver Layer Header -->
+        <mxCell id="l2-header" value="L2 - SILVER LAYER (Core Dimensions &amp; Facts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c0c0c0;strokeColor=#808080;color=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="360" width="1300" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 Dim Users Table -->
+        <mxCell id="dim_users" value="&lt;b&gt;dim_users&lt;/b&gt;&lt;hr&gt;user_id (PK)&lt;br&gt;location&lt;br&gt;age&lt;br&gt;region&lt;br&gt;city_user&lt;br&gt;age_group" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#c0c0c0;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="100" y="410" width="140" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 Dim Tourism Places Table -->
+        <mxCell id="dim_tourism_places" value="&lt;b&gt;dim_tourism_places&lt;/b&gt;&lt;hr&gt;place_id (PK)&lt;br&gt;place_name&lt;br&gt;place_description&lt;br&gt;category&lt;br&gt;city&lt;br&gt;price&lt;br&gt;price_category&lt;br&gt;avg_rating&lt;br&gt;rating_category&lt;br&gt;visit_duration_minutes&lt;br&gt;duration_category&lt;br&gt;Latitude&lt;br&gt;Longitude" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#c0c0c0;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="680" y="410" width="180" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 Fact User Ratings Table -->
+        <mxCell id="fct_user_ratings" value="&lt;b&gt;fct_user_ratings&lt;/b&gt;&lt;hr&gt;user_id (FK)&lt;br&gt;place_id (FK)&lt;br&gt;rating&lt;br&gt;user_rating_category" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#c0c0c0;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="380" y="410" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- L3 Gold Layer Header -->
+        <mxCell id="l3-header" value="L3 - GOLD LAYER (Data Marts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd700;strokeColor=#b8860b;color=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="700" width="1300" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- L3 Mart Table -->
+        <mxCell id="mart_ratings_per_user" value="&lt;b&gt;mart_ratings_per_user&lt;/b&gt;&lt;hr&gt;user_id&lt;br&gt;user_location&lt;br&gt;user_age&lt;br&gt;user_region&lt;br&gt;user_city&lt;br&gt;user_age_group&lt;br&gt;place_id&lt;br&gt;place_name&lt;br&gt;place_description&lt;br&gt;place_category&lt;br&gt;place_city&lt;br&gt;place_price&lt;br&gt;place_price_category&lt;br&gt;place_average_rating&lt;br&gt;place_rating_category&lt;br&gt;place_visit_duration_minutes&lt;br&gt;place_duration_category&lt;br&gt;user_rating&lt;br&gt;user_rating_category&lt;br&gt;place_latitude&lt;br&gt;place_longitude&lt;br&gt;loaded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8dc;strokeColor=#ffd700;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="450" y="750" width="200" height="400" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 to L2 Transformation Arrows -->
+        <mxCell id="transform1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="raw_users" target="dim_users">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="290"/>
+              <mxPoint x="170" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="transform2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="raw_tourism_places" target="dim_tourism_places">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="350"/>
+              <mxPoint x="770" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="transform3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="raw_user_ratings" target="fct_user_ratings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="290"/>
+              <mxPoint x="455" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- L2 to L3 Transformation Arrows -->
+        <mxCell id="transform4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="dim_users" target="mart_ratings_per_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="680"/>
+              <mxPoint x="500" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="transform5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="fct_user_ratings" target="mart_ratings_per_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="680"/>
+              <mxPoint x="520" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="transform6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="dim_tourism_places" target="mart_ratings_per_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="680"/>
+              <mxPoint x="580" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Relationship Lines L2 -->
+        <mxCell id="rel1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;" edge="1" parent="1" source="dim_users" target="fct_user_ratings">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="rel1-label" value="1:M" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel1">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;" edge="1" parent="1" source="fct_user_ratings" target="dim_tourism_places">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="rel2-label" value="M:1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel2">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Primary/Foreign Key Legend -->
+        <mxCell id="legend" value="&lt;b&gt;LEGEND&lt;/b&gt;&lt;hr&gt;PK = Primary Key&lt;br&gt;FK = Foreign Key&lt;br&gt;&lt;hr&gt;Solid lines: Relationships&lt;br&gt;Dashed lines: Transformations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="120" width="180" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Categories -->
+        <mxCell id="categories" value="&lt;b&gt;DATA CATEGORIES&lt;/b&gt;&lt;hr&gt;Cities: Bandung, Jakarta,&lt;br&gt;Semarang, Surabaya, Yogyakarta&lt;br&gt;&lt;br&gt;Tourism Types: Bahari, Budaya,&lt;br&gt;Cagar Alam, Pusat Perbelanjaan,&lt;br&gt;Taman Hiburan, Tempat Ibadah&lt;br&gt;&lt;br&gt;Rating Scale: 1-5&lt;br&gt;User Age: 18-40&lt;br&gt;Price Range: 0-900K IDR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="270" width="180" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Layer Flow Indicator -->
+        <mxCell id="flow-indicator" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#FF6B6B;" edge="1" parent="1">
+          <mxGeometry x="920" y="180" width="50" height="300" as="geometry">
+            <mxPoint x="920" y="180" as="sourcePoint"/>
+            <mxPoint x="920" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow-label1" value="Raw → Core" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;rotation=90;" vertex="1" parent="1">
+          <mxGeometry x="885" y="290" width="70" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow-indicator2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#FF6B6B;" edge="1" parent="1">
+          <mxGeometry x="920" y="540" width="50" height="160" as="geometry">
+            <mxPoint x="920" y="540" as="sourcePoint"/>
+            <mxPoint x="920" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow-label2" value="Core → Mart" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;rotation=90;" vertex="1" parent="1">
+          <mxGeometry x="885" y="610" width="70" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

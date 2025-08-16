@@ -1,0 +1,215 @@
+<mxfile host="app.diagrams.net" modified="2025-08-15T00:00:00.000Z" agent="5.0" version="21.7.5" etag="architecture" type="device">
+  <diagram id="tourism-data-architecture" name="Tourism Data Architecture">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="Tourism Data Analytics Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="400" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Sources Layer -->
+        <mxCell id="sources-layer" value="DATA SOURCES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="120" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="source-data" value="Source Data&amp;#xa;(Tourism, Users,&amp;#xa;Ratings, Packages)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Orchestration Layer -->
+        <mxCell id="orchestration-layer" value="ORCHESTRATION" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="100" width="120" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="airflow" value="Apache Airflow&amp;#xa;Port: 8080&amp;#xa;(Workflow Orchestration)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Storage Layer -->
+        <mxCell id="storage-layer" value="ANALYTICAL DATABASE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="100" width="150" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="clickhouse" value="ClickHouse&amp;#xa;Port: 8123 (HTTP)&amp;#xa;Port: 9000 (Native)&amp;#xa;(Columnar Database)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="160" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="postgresql" value="PostgreSQL&amp;#xa;(Metadata Storage)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="160" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Medallion Architecture -->
+        <mxCell id="medallion-title" value="MEDALLION ARCHITECTURE (dbt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="720" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- L1 Bronze Layer -->
+        <mxCell id="l1-layer" value="L1 - BRONZE (Raw Data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cd853f;strokeColor=#8B4513;color=#ffffff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="330" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="l1-models" value="• raw_packages.sql&amp;#xa;• raw_tourism_places.sql&amp;#xa;• raw_user_ratings.sql&amp;#xa;• raw_users.sql" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#cd853f;align=left;" vertex="1" parent="1">
+          <mxGeometry x="80" y="370" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- L2 Silver Layer -->
+        <mxCell id="l2-layer" value="L2 - SILVER (Core Data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c0c0c0;strokeColor=#808080;color=#000000;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="330" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="l2-models" value="• dim_tourism_places.sql&amp;#xa;• dim_users.sql&amp;#xa;• fct_user_ratings.sql" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#c0c0c0;align=left;" vertex="1" parent="1">
+          <mxGeometry x="320" y="370" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- L3 Gold Layer -->
+        <mxCell id="l3-layer" value="L3 - GOLD (Data Marts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd700;strokeColor=#b8860b;color=#000000;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="l3-models" value="• mart_ratings_per_user.sql&amp;#xa;(Denormalized mart joining&amp;#xa;all dimensions and facts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8dc;strokeColor=#ffd700;align=left;" vertex="1" parent="1">
+          <mxGeometry x="560" y="370" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Analytics Layer -->
+        <mxCell id="analytics-layer" value="ANALYTICS &amp; VISUALIZATION" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="500" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="metabase" value="Metabase&amp;#xa;Port: 3000&amp;#xa;(BI Dashboard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="320" y="540" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Quality -->
+        <mxCell id="dbt-tests" value="dbt Tests&amp;#xa;(Data Quality)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="500" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Specifications -->
+        <mxCell id="data-specs" value="DATA SPECIFICATIONS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="100" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="specs-details" value="• 5 Indonesian Cities&amp;#xa;• 6 Tourism Categories&amp;#xa;• 300 Users (Age 18-40)&amp;#xa;• 437 Tourism Places&amp;#xa;• Rating Scale: 1-5&amp;#xa;• Price: 0-900K IDR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;" vertex="1" parent="1">
+          <mxGeometry x="860" y="140" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Technology Stack -->
+        <mxCell id="tech-stack" value="TECHNOLOGY STACK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="280" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="tech-details" value="• Docker Compose&amp;#xa;• Python + SQL&amp;#xa;• dbt (Data Build Tool)&amp;#xa;• Dimensional Modeling&amp;#xa;• Star Schema Design" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" vertex="1" parent="1">
+          <mxGeometry x="860" y="320" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Benefits -->
+        <mxCell id="benefits" value="ARCHITECTURE BENEFITS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="440" width="200" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="benefits-details" value="• Scalable &amp; Maintainable&amp;#xa;• Data Lineage Tracking&amp;#xa;• Automated Testing&amp;#xa;• Incremental Processing&amp;#xa;• Version Control&amp;#xa;• Multiple Access Patterns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" vertex="1" parent="1">
+          <mxGeometry x="860" y="480" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows for Data Flow -->
+        <mxCell id="flow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="source-data" target="airflow">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="airflow" target="clickhouse">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="clickhouse" target="l1-models">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="260"/>
+              <mxPoint x="180" y="260"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="l1-models" target="l2-models">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="l2-models" target="l3-models">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="l3-models" target="metabase">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="480"/>
+              <mxPoint x="420" y="480"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="airflow" target="postgresql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="metabase" target="postgresql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="570"/>
+              <mxPoint x="640" y="570"/>
+              <mxPoint x="640" y="190"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Test Flow -->
+        <mxCell id="test-flow" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;dashed=1;" edge="1" parent="1" source="dbt-tests" target="l2-models">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="480"/>
+              <mxPoint x="140" y="460"/>
+              <mxPoint x="420" y="460"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="test-flow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;dashed=1;" edge="1" parent="1" source="dbt-tests" target="l3-models">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="480"/>
+              <mxPoint x="140" y="460"/>
+              <mxPoint x="660" y="460"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend-title" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="640" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend-dataflow" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry x="80" y="670" width="40" height="20" as="geometry">
+            <mxPoint x="80" y="680" as="sourcePoint"/>
+            <mxPoint x="120" y="680" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-dataflow-text" value="Data Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="130" y="670" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend-testing" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;dashed=1;" edge="1" parent="1">
+          <mxGeometry x="250" y="670" width="40" height="20" as="geometry">
+            <mxPoint x="250" y="680" as="sourcePoint"/>
+            <mxPoint x="290" y="680" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-testing-text" value="Testing" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="670" width="80" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
